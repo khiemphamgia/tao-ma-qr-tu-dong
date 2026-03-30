@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Tạo mã QR</title>
+</head>
+<body>
+  <h2>Tạo mã QR tự động</h2>
+
+  <label>Email:</label>
+  <input type="text" id="email" placeholder="Nhập email"><br><br>
+
+  <label>Event ID:</label>
+  <input type="text" id="eventId" placeholder="Nhập eventId"><br><br>
+
+  <button onclick="taoQR()">Tạo QR</button>
+
+  <h3>Kết quả:</h3>
+  <img id="qrImage" />
+
+  <script>
+    function taoQR() {
+      const email = document.getElementById("email").value;
+      const eventId = document.getElementById("eventId").value;
+
+      const url = `http://localhost:3000/qr?email=${email}&eventId=${eventId}`;
+
+      document.getElementById("qrImage").src = url;
+    }
+  </script>
+</body>
+</html>
